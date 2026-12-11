@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#08110c" />
+    <title>STILL HUMAN — The Survival of Man</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23171d22' stroke='%23d39e46' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='28' font-family='serif' fill='%23f6d57a'%3ES%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Rajdhani:wght@600;700&family=Teko:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="bg-canvas"></canvas>
+
+      <div id="ui-root">
+        <!-- Top HUD Bar -->
+        <header class="top-hud">
+          <button class="hud-plate hud-plate-left" id="btn-profile" title="Edit Fighter Name">
+            <span class="hud-label">PLAYER:</span>
+            <span class="hud-value" id="player-name-display">NEW FIGHTER</span>
+            <span class="hud-divider">|</span>
+            <span class="hud-lvl">LVL 1</span>
+          </button>
+
+          <div class="hud-plate hud-plate-right">
+            <div class="currency-item">
+              <span class="coin-icon" aria-hidden="true">S</span>
+              <span class="currency-val" id="coins-val">500</span>
+              <span class="currency-lbl">COINS</span>
+            </div>
+            <div class="hud-divider">|</div>
+            <div class="currency-item">
+              <span class="scrap-icon" aria-hidden="true">⚙</span>
+              <span class="currency-val" id="scrap-val">100</span>
+              <span class="currency-lbl">SCRAP</span>
+            </div>
+            <div class="hud-divider">|</div>
+            <button class="icon-btn" id="btn-sound" aria-label="Toggle Sound" title="Toggle Sound">
+              <svg viewBox="0 0 24 24" class="icon-svg" id="icon-sound-on">
+                <path
+                  d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"
+                />
+              </svg>
+              <svg viewBox="0 0 24 24" class="icon-svg hidden" id="icon-sound-off">
+                <path
+                  d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"
+                />
+              </svg>
+            </button>
+            <button class="icon-btn" id="btn-settings" aria-label="Settings" title="Settings">
+              <svg viewBox="0 0 24 24" class="icon-svg">
+                <path
+                  d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"
+                />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Hero Title Emblem -->
+        <section class="hero-brand" aria-label="Game Title">
+          <div class="brand-lockup">
+            <span class="brand-word brand-left">STILL</span>
+            <div class="brand-emblem" aria-hidden="true">
+              <svg viewBox="0 0 120 120" class="emblem-svg">
+                <defs>
+                  <linearGradient id="steelGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#d7dee4" />
+                    <stop offset="50%" stop-color="#6c7883" />
+                    <stop offset="100%" stop-color="#2c343b" />
+                  </linearGradient>
+                  <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f2b88c" />
+                    <stop offset="100%" stop-color="#b96d45" />
+                  </linearGradient>
+                  <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffe08a" />
+                    <stop offset="100%" stop-color="#a6722a" />
+                  </linearGradient>
+                </defs>
+                <!-- Left mechanical gear half -->
+                <path
+                  d="M60 12 A48 48 0 0 0 60 108 L60 92 A32 32 0 0 1 60 28 Z"
+                  fill="url(#steelGrad)"
+                  stroke="#181d22"
+                  stroke-width="3"
+                />
+                <g fill="url(#steelGrad)" stroke="#181d22" stroke-width="2">
+                  <rect x="6" y="54" width="14" height="12" rx="2" />
+                  <rect x="14" y="28" width="13" height="11" rx="2" transform="rotate(-35 20 33)" />
+                  <rect x="14" y="81" width="13" height="11" rx="2" transform="rotate(35 20 86)" />
+                  <rect x="35" y="10" width="12" height="12" rx="2" transform="rotate(-15 41 16)" />
+                  <rect x="35" y="98" width="12" height="12" rx="2" transform="rotate(15 41 104)" />
+                </g>
+                <!-- Right beast claws -->
+                <path
+                  d="M64 16 C88 18 104 36 105 60 C104 84 88 102 64 104 L64 90 C80 88 90 76 90 60 C90 44 80 32 64 30 Z"
+                  fill="url(#goldGrad)"
+                  stroke="#1c150c"
+                  stroke-width="2.5"
+                />
+                <path d="M96 34 L112 24 L104 44 Z" fill="url(#goldGrad)" stroke="#1c150c" stroke-width="2" />
+                <path d="M103 54 L118 52 L106 66 Z" fill="url(#goldGrad)" stroke="#1c150c" stroke-width="2" />
+                <path d="M98 76 L112 86 L95 88 Z" fill="url(#goldGrad)" stroke="#1c150c" stroke-width="2" />
+                <!-- Inner dark circle -->
+                <circle cx="60" cy="60" r="29" fill="#171d22" stroke="#0d1114" stroke-width="2" />
+                <!-- Human Fist -->
+                <path
+                  d="M46 92 L46 66 C43 64 42 56 44 48 C45 43 50 42 52 46 L52 43 C54 39 60 39 62 44 C64 40 70 40 72 45 C75 43 79 46 78 52 L77 66 C76 72 74 77 72 81 L72 92 Z"
+                  fill="url(#skinGrad)"
+                  stroke="#2a160c"
+                  stroke-width="2.5"
+                  stroke-linejoin="round"
+                />
+                <path d="M46 60 Q58 63 72 58" fill="none" stroke="#6f391e" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M52 46 L52 57 M62 44 L62 56 M72 45 L72 56" stroke="#6f391e" stroke-width="2" />
+              </svg>
+            </div>
+            <span class="brand-word brand-right">HUMAN</span>
+          </div>
+          <p class="brand-subtitle">THE SURVIVAL OF MAN</p>
+        </section>
+
+        <!-- Bottom 4 Mode Cards -->
+        <nav class="modes-dock" aria-label="Game Modes">
+          <button class="mode-card mode-active" data-mode="career">
+            <div class="mode-frame">
+              <img src="/assets/card_career.jpg" alt="Career Mode" class="mode-img" />
+              <div class="mode-overlay-glow"></div>
+              <span class="mode-badge badge-ready">FLOOR 1 READY</span>
+            </div>
+            <span class="mode-title">CAREER</span>
+          </button>
+
+          <button class="mode-card mode-locked" data-mode="tagteam">
+            <div class="mode-frame">
+              <img src="/assets/card_tagteam.jpg" alt="Tag Team Mode" class="mode-img" />
+              <div class="mode-lock-scrim">
+                <span class="lock-icon">🔒</span>
+                <span class="lock-text">PHASE 2</span>
+              </div>
+            </div>
+            <span class="mode-title">TAG TEAM</span>
+          </button>
+
+          <button class="mode-card mode-locked" data-mode="champion">
+            <div class="mode-frame">
+              <img src="/assets/card_champion.jpg" alt="World Champion Mode" class="mode-img" />
+              <div class="mode-lock-scrim">
+                <span class="lock-icon">🔒</span>
+                <span class="lock-text">BEAT CAREER 10/10</span>
+              </div>
+            </div>
+            <span class="mode-title">WORLD CHAMPION</span>
+          </button>
+
+          <button class="mode-card mode-locked" data-mode="train">
+            <div class="mode-frame">
+              <img src="/assets/card_train.jpg" alt="Training Mode" class="mode-img" />
+              <div class="mode-lock-scrim">
+                <span class="lock-icon">🔒</span>
+                <span class="lock-text">GYM STUDIO</span>
+              </div>
+            </div>
+            <span class="mode-title">TRAIN</span>
+          </button>
+        </nav>
+
+        <!-- Toast Feedback -->
+        <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+        <!-- Career Preview Modal -->
+        <div id="career-modal" class="modal-backdrop hidden">
+          <div class="modal-card">
+            <div class="modal-header">
+              <h2>POWER TOWER — CAREER MODE</h2>
+              <button class="modal-close" id="close-career-modal" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+              <p class="modal-desc">
+                Climb all <strong>10 Floors</strong> of the Power Tower. Each floor brings a unique arena theme,
+                live cheering crowd, and a deadlier boss.
+              </p>
+              <div class="tower-preview-list">
+                <div class="tower-floor-pill active">
+                  <span class="floor-num">FLOOR 01</span>
+                  <span class="floor-name">BEACH BRAWL ARENA (NEXT)</span>
+                  <span class="floor-status">UNLOCKED</span>
+                </div>
+                <div class="tower-floor-pill locked">
+                  <span class="floor-num">FLOORS 02–09</span>
+                  <span class="floor-name">ASCENDING ARENAS</span>
+                  <span class="floor-status">🔒 LOCKED</span>
+                </div>
+                <div class="tower-floor-pill locked">
+                  <span class="floor-num">FLOOR 10</span>
+                  <span class="floor-name">GRAND TOWER BOSS</span>
+                  <span class="floor-status">🔒 LOCKED</span>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button class="btn-primary" id="btn-career-confirm">GOT IT — READY FOR FLOOR 1</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal-backdrop hidden">
+          <div class="modal-card">
+            <div class="modal-header">
+              <h2>FIGHTER SETTINGS</h2>
+              <button class="modal-close" id="close-settings-modal" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body settings-grid">
+              <label class="setting-row">
+                <span>FIGHTER NAME</span>
+                <input type="text" id="input-fighter-name" maxlength="16" value="NEW FIGHTER" />
+              </label>
+              <label class="setting-row">
+                <span>AUDIO &amp; WATERFALL AMBIENCE</span>
+                <button type="button" class="btn-toggle" id="btn-toggle-audio">ON</button>
+              </label>
+              <label class="setting-row">
+                <span>PARTICLE EFFECTS</span>
+                <button type="button" class="btn-toggle" id="btn-toggle-density">HIGH</button>
+              </label>
+            </div>
+            <div class="modal-footer">
+              <button class="btn-primary" id="btn-save-settings">SAVE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -54,6 +54,7 @@ export class HomeScene {
   private ctx: CanvasRenderingContext2D;
   private bgImage: HTMLImageElement;
   private bgLoaded = false;
+  private videoActive = false;
 
   private rafId = 0;
   private lastTime = 0;
@@ -96,6 +97,10 @@ export class HomeScene {
   public setDensity(density: ParticleDensity): void {
     this.density = density;
     this.initParticles();
+  }
+
+  public setVideoActive(active: boolean): void {
+    this.videoActive = active;
   }
 
   public setPointer(normX: number, normY: number): void {
@@ -337,50 +342,52 @@ export class HomeScene {
 
     const rect = this.getCoverRect(vw, vh);
 
-    if (this.bgLoaded) {
-      ctx.drawImage(this.bgImage, rect.x, rect.y, rect.w, rect.h);
-    } else {
-      const grad = ctx.createLinearGradient(0, 0, 0, vh);
-      grad.addColorStop(0, '#0f2018');
-      grad.addColorStop(1, '#07100c');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, vw, vh);
+    if (!this.videoActive) {
+      if (this.bgLoaded) {
+        ctx.drawImage(this.bgImage, rect.x, rect.y, rect.w, rect.h);
+      } else {
+        const grad = ctx.createLinearGradient(0, 0, 0, vh);
+        grad.addColorStop(0, '#0f2018');
+        grad.addColorStop(1, '#07100c');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, vw, vh);
+      }
+
+      // 1. Waterfall flowing streaks (mapped to waterfall region on left)
+      ctx.save();
+      for (const s of this.streaks) {
+        // Waterfall widens slightly as it falls from (0.20..0.28) to (0.18..0.34)
+        const topX = 0.205 + s.u * 0.085;
+        const botX = 0.185 + s.u * 0.155;
+        const v0 = Math.max(0, s.v);
+        const v1 = Math.min(1, s.v + s.length);
+        if (v1 <= v0) continue;
+
+        const yNorm0 = 0.13 + v0 * 0.41;
+        const yNorm1 = 0.13 + v1 * 0.41;
+        const xNorm0 = topX + (botX - topX) * v0;
+        const xNorm1 = topX + (botX - topX) * v1;
+
+        const x0 = rect.x + xNorm0 * rect.w;
+        const y0 = rect.y + yNorm0 * rect.h;
+        const x1 = rect.x + xNorm1 * rect.w;
+        const y1 = rect.y + yNorm1 * rect.h;
+
+        const grad = ctx.createLinearGradient(x0, y0, x1, y1);
+        grad.addColorStop(0, `rgba(220, 250, 255, 0)`);
+        grad.addColorStop(0.5, `rgba(230, 252, 255, ${s.alpha})`);
+        grad.addColorStop(1, `rgba(255, 255, 255, 0)`);
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = s.width;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1);
+        ctx.stroke();
+      }
+      ctx.restore();
     }
-
-    // 1. Waterfall flowing streaks (mapped to waterfall region on left)
-    ctx.save();
-    for (const s of this.streaks) {
-      // Waterfall widens slightly as it falls from (0.20..0.28) to (0.18..0.34)
-      const topX = 0.205 + s.u * 0.085;
-      const botX = 0.185 + s.u * 0.155;
-      const v0 = Math.max(0, s.v);
-      const v1 = Math.min(1, s.v + s.length);
-      if (v1 <= v0) continue;
-
-      const yNorm0 = 0.13 + v0 * 0.41;
-      const yNorm1 = 0.13 + v1 * 0.41;
-      const xNorm0 = topX + (botX - topX) * v0;
-      const xNorm1 = topX + (botX - topX) * v1;
-
-      const x0 = rect.x + xNorm0 * rect.w;
-      const y0 = rect.y + yNorm0 * rect.h;
-      const x1 = rect.x + xNorm1 * rect.w;
-      const y1 = rect.y + yNorm1 * rect.h;
-
-      const grad = ctx.createLinearGradient(x0, y0, x1, y1);
-      grad.addColorStop(0, `rgba(220, 250, 255, 0)`);
-      grad.addColorStop(0.5, `rgba(230, 252, 255, ${s.alpha})`);
-      grad.addColorStop(1, `rgba(255, 255, 255, 0)`);
-
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = s.width;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(x0, y0);
-      ctx.lineTo(x1, y1);
-      ctx.stroke();
-    }
-    ctx.restore();
 
     // 2. Pool water ripples
     ctx.save();

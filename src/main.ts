@@ -41,10 +41,26 @@ function saveProfile(profile: PlayerProfile): void {
 }
 
 const profile = loadProfile();
+const bgVideo = document.getElementById('bg-video') as HTMLVideoElement | null;
 const canvas = document.getElementById('bg-canvas') as HTMLCanvasElement;
 const scene = new HomeScene(canvas, '/assets/home_bg.jpg');
 scene.setDensity(profile.density);
 scene.start();
+
+if (bgVideo) {
+  const activateVideo = () => {
+    scene.setVideoActive(true);
+    void bgVideo.play().catch(() => {
+      // Autoplay fallback handled on first user gesture
+    });
+  };
+  if (bgVideo.readyState >= 2) {
+    activateVideo();
+  } else {
+    bgVideo.addEventListener('canplay', activateVideo, { once: true });
+    bgVideo.addEventListener('error', () => scene.setVideoActive(false), { once: true });
+  }
+}
 
 const sound = new SoundEngine();
 sound.setMuted(profile.muted);
